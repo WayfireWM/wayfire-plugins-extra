@@ -3,3 +3,5 @@ option('focus_request', type: 'boolean', value: 'false', description: 'Install w
 option('pixdecor', type: 'boolean', value: 'false', description: 'Install wayfire pixdecor plugin')
 option('filters', type: 'boolean', value: 'false', description: 'Install wayfire filters plugin')
 option('wstroke', type: 'boolean', value: 'false', description: 'Install wayfire wstroke plugin')
+
+option('origami', type: 'feature', value: 'auto', description: 'Airplane and Swan effects for Wayfire 0.12')

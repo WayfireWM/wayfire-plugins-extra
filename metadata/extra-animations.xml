@@ -203,5 +203,63 @@
 				<default>cardinal</default>
 			</option>
 		</group>
+		<group>
+			<_short>Airplane 3D Settings</_short>
+			<option name="airplane_duration" type="animation">
+				<_short>Airplane base duration</_short>
+				<_long>Base timing for any folding or flight field set to zero.</_long>
+				<default>1500ms linear</default>
+			</option>
+			<option name="airplane_path_length" type="double">
+				<_short>Flight path length</_short>
+				<_long>Larger values bend the flight farther away from the direct route.</_long>
+				<default>1.0</default>
+				<min>0.1</min><max>4.0</max><precision>0.1</precision>
+			</option>
+			<option name="airplane_fly_to_taskbar" type="bool">
+				<_short>Fly to taskbar</_short>
+				<_long>Aim at the minimize target provided by the panel, when available.</_long>
+				<default>true</default>
+			</option>
+			<option name="airplane_fold_ms" type="int">
+				<_short>Folding and unfolding (ms)</_short>
+				<_long>Time for the paper folds. Zero uses 56% of the base duration.</_long>
+				<default>0</default>
+				<min>0</min>
+				<max>60000</max>
+			</option>
+			<option name="airplane_flight_ms" type="int">
+				<_short>Flight (ms)</_short>
+				<_long>Travel time excluding the optional loop. Zero uses 44% of the base duration.</_long>
+				<default>0</default>
+				<min>0</min>
+				<max>60000</max>
+			</option>
+			<option name="airplane_loop_ms" type="int">
+				<_short>Extra loop (ms)</_short>
+				<_long>Time added only when the extra loop is enabled.</_long>
+				<default>1350</default>
+				<min>1</min>
+				<max>60000</max>
+			</option>
+			<option name="airplane_extra_loop" type="bool">
+				<_short>Airplane extra loop</_short>
+				<_long>Add one banked circuit using the extra loop time.</_long>
+				<default>false</default>
+			</option>
+		</group>
+		<group>
+			<_short>Swan 3D Settings</_short>
+			<option name="swan_open_duration" type="animation">
+				<_short>Swan opening duration</_short>
+				<_long>Swim into view and unfold into the new window.</_long>
+				<default>1800ms linear</default>
+			</option>
+			<option name="swan_duration" type="animation">
+				<_short>Swan close and minimise duration</_short>
+				<_long>Fold, settle above the panel, swim and exit.</_long>
+				<default>6400ms linear</default>
+			</option>
+		</group>
 	</plugin>
 </wayfire>
