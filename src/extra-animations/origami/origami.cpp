@@ -84,8 +84,8 @@ uniform float paper;
 vec3 paper_color(vec3 ink) {
     return ink;
 }
-)glsl"
-    + paper_shader +
+)glsl" +
+    paper_shader +
     R"glsl(
 void main() {
     gl_FragColor = shade_paper(uv, shade, crease, paper, opacity);
@@ -148,8 +148,8 @@ vec4 get_pixel(vec2 uv) {
 vec3 paper_color(vec3 ink) {
     return pow(ink, vec3(2.2));
 }
-)glsl"
-    + paper_shader +
+)glsl" +
+    paper_shader +
     R"glsl(
 void main() {
     color = shade_paper(sample_data.xy, sample_data.z, crease, paper, sample_data.w);
