@@ -14,30 +14,48 @@ jobs:
       with:
         repository: WayfireWM/wayfire
         path: wayfire
-    - run: cd wayfire && git submodule sync --recursive && git submodule update --init --force --recursive && meson build --prefix=/usr && ninja -v -Cbuild && ninja -v -Cbuild install && cd ..
+    - run: cd wayfire && git submodule sync --recursive && git submodule update --init --force --recursive && meson setup build --prefix=/usr -Dvulkan_effects=false && ninja -v -Cbuild && ninja -v -Cbuild install && cd ..
     - name: Wayfire Plugins Extra
       uses: actions/checkout@v2
       with:
         path: wayfire-plugins-extra
-    - run: cd wayfire-plugins-extra && meson build && ninja -v -Cbuild
+    - run: cd wayfire-plugins-extra && meson setup build && ninja -v -Cbuild
   test_musl_gcc_xwayland:
     name: "Test with with GCC/musl/libstdc++/BFD on Alpine Linux with Xwayland"
     runs-on: ubuntu-latest
     container: alpine:3.23
     steps:
-    - run: apk --no-cache add git gcc g++ binutils pkgconf meson=1.9.1-r0 ninja musl-dev wayland-dev wayland-protocols libinput-dev libevdev-dev libxkbcommon-dev pixman-dev glm-dev libdrm-dev mesa-dev cairo-dev pango-dev eudev-dev libxml2-dev glibmm-dev libseat-dev libxcb-dev xcb-util-wm-dev xwayland libdisplay-info-dev hwdata-dev yyjson-dev boost-dev
+    - run: apk --no-cache add git gcc g++ binutils pkgconf meson=1.9.1-r0 ninja musl-dev wayland-dev wayland-protocols libinput-dev libevdev-dev libxkbcommon-dev pixman-dev glm-dev libdrm-dev mesa-dev cairo-dev pango-dev eudev-dev libxml2-dev glibmm-dev libseat-dev libxcb-dev xcb-util-wm-dev xwayland-dev libdisplay-info-dev hwdata-dev yyjson-dev boost-dev
     - run: git clone https://gitlab.freedesktop.org/wayland/wayland-protocols -b 1.47 && cd wayland-protocols && meson setup build --prefix=/usr && ninja -C build && ninja -C build install && cd .. && rm -rf wayland-protocols
     - name: Wayfire
       uses: actions/checkout@v2
       with:
         repository: WayfireWM/wayfire
         path: wayfire
-    - run: cd wayfire && git submodule sync --recursive && git submodule update --init --force --recursive && meson build --prefix=/usr && ninja -v -Cbuild && ninja -v -Cbuild install && cd ..
+    - run: cd wayfire && git submodule sync --recursive && git submodule update --init --force --recursive && meson setup build --prefix=/usr && ninja -v -Cbuild && ninja -v -Cbuild install && cd ..
     - name: Wayfire Plugins Extra
       uses: actions/checkout@v2
       with:
         path: wayfire-plugins-extra
-    - run: cd wayfire-plugins-extra && meson build && ninja -v -Cbuild
+    - run: cd wayfire-plugins-extra && meson setup build && ninja -v -Cbuild
+  test_musl_gcc_vulkanfx:
+    name: "Test with with GCC/musl/libstdc++/BFD on Alpine Linux with Vulkan FX"
+    runs-on: ubuntu-latest
+    container: alpine:3.23
+    steps:
+    - run: apk --no-cache add git gcc g++ binutils pkgconf meson=1.9.1-r0 ninja musl-dev wayland-dev wayland-protocols libinput-dev libevdev-dev libxkbcommon-dev pixman-dev glm-dev libdrm-dev mesa-dev cairo-dev pango-dev eudev-dev libxml2-dev glibmm-dev libseat-dev libxcb-dev xcb-util-wm-dev xwayland-dev libdisplay-info-dev hwdata-dev yyjson-dev boost-dev cmake vulkan-loader-dev glslang-dev spirv-tools-dev curl
+    - run: git clone https://gitlab.freedesktop.org/wayland/wayland-protocols -b 1.47 && cd wayland-protocols && meson setup build --prefix=/usr && ninja -C build && ninja -C build install && cd .. && rm -rf wayland-protocols
+    - name: Wayfire
+      uses: actions/checkout@v2
+      with:
+        repository: WayfireWM/wayfire
+        path: wayfire
+    - run: cd wayfire && git submodule sync --recursive && git submodule update --init --force --recursive && meson setup build --prefix=/usr -Dvulkan_effects=true && ninja -v -Cbuild && ninja -v -Cbuild install && cd ..
+    - name: Wayfire Plugins Extra
+      uses: actions/checkout@v2
+      with:
+        path: wayfire-plugins-extra
+    - run: cd wayfire-plugins-extra && meson setup build && ninja -v -Cbuild
   test_code_style:
     name: "Check code style with uncrustify"
     runs-on: ubuntu-latest
