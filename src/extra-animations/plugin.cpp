@@ -35,6 +35,9 @@
 #include "dodge.hpp"
 #include "burn.hpp"
 #include "carpet.hpp"
+#ifdef HAVE_ORIGAMI
+    #include "origami/origami.hpp"
+#endif
 
 class wayfire_extra_animations : public wf::plugin_interface_t
 {
@@ -50,15 +53,24 @@ class wayfire_extra_animations : public wf::plugin_interface_t
         "extra-animations/carpet_roll_duration"};
     std::unique_ptr<wf::dodge::wayfire_dodge> dodge_plugin;
 
+    bool gles_registered = false;
+#ifdef HAVE_ORIGAMI
+    wf::origami::effects origami;
+#endif
+
   public:
     void init() override
     {
+#ifdef HAVE_ORIGAMI
+        origami.init(*effects_registry.get());
+#endif
         if (!wf::get_core().is_gles2())
         {
-            LOGE("wayfire-extra-animations: not supported on non-gles2 wayfire");
+            LOGI("extra-animations: skipping GLES-only effects on this renderer");
             return;
         }
 
+        gles_registered = true;
         effects_registry->register_effect("blinds", wf::animate::effect_description_t{
             .generator = [] { return std::make_unique<wf::blinds::blinds_animation>(); },
             .default_duration = [=] { return blinds_duration.value(); },
@@ -106,6 +118,15 @@ class wayfire_extra_animations : public wf::plugin_interface_t
 
     void fini() override
     {
+#ifdef HAVE_ORIGAMI
+        origami.fini(*effects_registry.get());
+#endif
+        if (!gles_registered)
+        {
+            return;
+        }
+
+        gles_registered = false;
         effects_registry->unregister_effect("blinds");
         effects_registry->unregister_effect("helix");
         effects_registry->unregister_effect("shatter");
